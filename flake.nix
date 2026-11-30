@@ -80,7 +80,7 @@
         nixos.hosts = {
           daddeln.userHomeModules = ["games" "adam"];
           hp-laptop.userHomeModules = ["adam" "games" "mirj"];
-          legion.userHomeModules = ["work"];
+          legion.userHomeModules = ["work" "presenter"];
           nuc.userHomeModules = ["work" "games" "adam"];
         };
       };

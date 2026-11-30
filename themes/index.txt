@@ -5,4 +5,5 @@ mk-theme.nix          Theme builder: shared Stylix settings, GTK only for .user.
 bosque-kingdoms.nix   Bosque dark theme; system theme except on legion, and for adam.
 ubuntu-catppuccin.nix Catppuccin dark theme; for games/mirj.
 kispi-rose-pine-moon.nix      Kispi wallpaper + rose-pine-moon; legion system and work user.
+catppuccin-latte.nix  Light Catppuccin Latte theme for legion's presenter user.
 kispi-wallpaper-gallery.html  Static palette preview for work's Kispi wallpaper.

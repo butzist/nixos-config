@@ -10,3 +10,5 @@ games.nix  Home-manager settings, theme and installed programs for user games,
            including the Plasma desktop and gaming.
 work.nix   Home-manager settings, theme and installed programs for user work,
            including development tooling and work-specific services.
+presenter.nix  Home-manager settings for the presenter account: Umbriel shell,
+           Zen browser and the light Catppuccin Latte theme.

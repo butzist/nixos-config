@@ -3,5 +3,5 @@ each default.nix. See each host's index.txt for details.
 
 daddeln/    Users games + adam. Desktop/gaming host with auto-login.
 hp-laptop/  Users adam + games + mirj. Laptop host, single display.
-legion/     User work. Laptop host with containers, encrypted boot and local services (see ../BOOT.md).
+legion/     Users work + presenter. Laptop host with containers, encrypted boot and local services (see ../BOOT.md).
 nuc/        Users work + games + adam. Desktop/gaming host with containers and two displays.

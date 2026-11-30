@@ -190,6 +190,20 @@ in {
     shell = pkgs.bash;
   };
 
+  # Presentation/demo account: no wheel or container access. i2c is for
+  # ddcutil on external projectors, video for the GPU devices.
+  users.users.presenter = {
+    isNormalUser = true;
+    description = "Presenter";
+    extraGroups = [
+      "networkmanager"
+      "video"
+      "i2c"
+    ];
+    uid = 1001;
+    shell = pkgs.bash;
+  };
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [

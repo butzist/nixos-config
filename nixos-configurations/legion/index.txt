@@ -1,4 +1,4 @@
-Host legion. User: work. See ../index.txt.
+Host legion. Users: work + presenter. See ../index.txt.
 
 default.nix              System modules, encrypted boot (TPM2), GPU and container setup.
 home.nix                 Display-session hooks and the per-host display import.

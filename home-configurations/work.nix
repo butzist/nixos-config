@@ -4,7 +4,27 @@
   pkgs,
   ezModules,
   ...
-}: {
+}: let
+  # KiCad's OpenGL canvas does not redraw correctly on Wayland, so force the
+  # GTK X11 backend (XWayland). Do not PRIME-offload it to the Nvidia dGPU:
+  # that made the schematic and PCB canvases render black under XWayland, and
+  # the AMD iGPU is ample for the 2D canvases. Nixpkgs builds KiCad against
+  # GLX, so it already selects X11 itself; this makes it explicit and covers
+  # the other launchers in the package.
+  kicadX11 = pkgs.symlinkJoin {
+    name = "kicad-x11";
+    paths = [pkgs.kicad];
+    nativeBuildInputs = [pkgs.makeWrapper];
+    postBuild = ''
+      for program in kicad eeschema pcbnew gerbview pcb_calculator pl_editor bitmap2component; do
+        if [ -e "$out/bin/$program" ]; then
+          wrapProgram "$out/bin/$program" \
+            --set GDK_BACKEND x11
+        fi
+      done
+    '';
+  };
+in {
   home.username = "work";
   home.homeDirectory = "/home/work";
 
@@ -34,7 +54,7 @@
   # Packages that should be installed to the user profile.
   home.packages = with pkgs; [
     _security.chromium
-    kicad
+    kicadX11
     easyeda2kicad
   ];
 
