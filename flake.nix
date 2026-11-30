@@ -6,12 +6,10 @@
   nixConfig = {
     extra-substituters = [
       "https://cache.numtide.com"
-      "https://cache.manic.systems"
       "https://cache.nixos-cuda.org"
     ];
     extra-trusted-public-keys = [
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-      "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
       "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
     ];
   };
@@ -60,7 +58,7 @@
             ])
             ++ [
               tack.agenix.packages.${system}.default
-              tack.tack.packages.${system}.default
+              pkgs.tack
             ];
         };
 

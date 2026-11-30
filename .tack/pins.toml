@@ -79,8 +79,3 @@ url = "github:butzist/lassies-doghouse"
 
 [inputs.ez-configs]
 url = "github:ehllie/ez-configs"
-
-# Pinned until nixpkgs' tack CLI supports `patches`; todos/checks.nix warns
-# when it can be replaced with the nixpkgs package.
-[inputs.tack]
-url = "github:manic-systems/tack"
