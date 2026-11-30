@@ -8,16 +8,49 @@
   colors = config.lib.stylix.colors;
   hex = name: "#${colors.${name}}";
 
-  atb = sources.agent-toolbox.lib pkgs;
-
   herdr = sources.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr;
   herdrAuthProxy = sources.herdr-auth-proxy.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
-  # Herdr's socket API has no authentication. agent-toolbox's wrapper starts the
-  # JWT-gating proxy alongside the server, keeps the real socket private and
-  # leaves CLI subcommands (including `herdr server stop`) on it. Jailed agents
-  # reach only the proxy's auth socket; see policy.nix.
-  herdrWrapped = atb.mkHerdrWrapped {inherit herdr herdrAuthProxy;};
+  # A server spawned by the TUI inherits the terminal's cgroup, so closing the
+  # terminal takes the server and every pane with it. `herdr-start` runs the
+  # default-session server as its own unit (see below) and then attaches the
+  # TUI. Other cases (named sessions, remote clients, CLI subcommands) use the
+  # plain `herdr` binary.
+  herdrStart = pkgs.writeShellScriptBin "herdr-start" ''
+    set -euo pipefail
+
+    herdr=${lib.getExe herdr}
+    systemctl=${lib.getExe' pkgs.systemd "systemctl"}
+
+    if ! "$systemctl" --user start herdr-service.service; then
+      echo "herdr-start: could not start herdr-service.service; if a server is" >&2
+      echo "herdr-start: already running outside it, stop it with 'herdr server stop'" >&2
+      exit 1
+    fi
+    socket="''${XDG_CONFIG_HOME:-$HOME/.config}/herdr/herdr.sock"
+    for _ in $(seq 1 100); do
+      if [ -S "$socket" ]; then
+        break
+      fi
+      sleep 0.1
+    done
+    if [ ! -S "$socket" ] || ! "$systemctl" --user is-active --quiet herdr-service.service; then
+      echo "herdr-start: herdr-service.service is not serving $socket" >&2
+      exit 1
+    fi
+
+    exec "$herdr" "$@"
+  '';
+
+  # `systemctl stop` takes the proxy down with the service cgroup
+  # (KillMode=mixed); also stop a proxy left over from an earlier/manual run.
+  herdrStop = pkgs.writeShellScriptBin "herdr-stop" ''
+    set -euo pipefail
+
+    systemctl=${lib.getExe' pkgs.systemd "systemctl"}
+    "$systemctl" --user stop herdr-service.service
+    ${lib.getExe' herdrAuthProxy "herdr-auth-proxy"} stop >/dev/null 2>&1 || true
+  '';
 
   # Herdr's "terminal" base theme already follows the terminal palette; the
   # custom tokens pin the remaining UI surfaces to Stylix's base16 scheme.
@@ -88,9 +121,33 @@ in {
   # notify-send is what `delivery = "system"` executes on Linux. The proxy
   # package also provides the `herdr-auth` client used to drive gated agents.
   home.packages =
-    [herdrWrapped herdrAuthProxy]
+    [herdr herdrStart herdrStop herdrAuthProxy]
     ++ lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [pkgs.libnotify];
 
   xdg.configFile."herdr/config.toml".source =
     (pkgs.formats.toml {}).generate "herdr-config.toml" herdrConfig;
+
+  # `herdr server` runs in the foreground; `wrap` execs it only after handing
+  # it the proxy's bootstrap token, which the server then passes to every pane.
+  # `herdr-start` starts this unit on demand and attaches the TUI; `herdr-stop`
+  # stops it. `herdr server stop` exits cleanly, so on-failure does not
+  # resurrect it.
+  systemd.user.services.herdr-service = {
+    Unit.Description = "Herdr server behind herdr-auth-proxy";
+    Service =
+      {
+        Type = "exec";
+        ExecStart = "${lib.getExe' herdrAuthProxy "herdr-auth-proxy"} wrap -- ${lib.getExe herdr} server";
+        ExecStop = "-${lib.getExe herdr} server stop";
+        Restart = "on-failure";
+        RestartSec = 2;
+        KillMode = "mixed";
+        TimeoutStopSec = 60;
+      }
+      # resource-control.nix defines herdr.slice for users that opted into
+      # resource accounting; leave everyone else in the default app.slice.
+      // lib.optionalAttrs (config.systemd.user.slices ? herdr) {
+        Slice = "herdr.slice";
+      };
+  };
 }

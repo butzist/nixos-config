@@ -24,6 +24,7 @@
       walker
       waybar
       office
+      resource-control
     ])
     ++ [
       tack.lassies-doghouse.homeManagerModules.default

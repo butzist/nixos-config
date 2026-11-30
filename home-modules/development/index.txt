@@ -2,5 +2,5 @@ Development home modules. default.nix is the `development` module.
 
 default.nix   Dev packages and git settings, plus the other development imports.
 agents/       Jailed/free opencode agent setup (see index.txt).
-herdr.nix     Herdr install, auth wrapper and theming/keybinding config.
+herdr.nix     Herdr install, start/stop helpers, proxied server service and theming/keybinding config.
 rust-mold.nix mold linker config. Linux only.
