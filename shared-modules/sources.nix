@@ -29,9 +29,8 @@ in {
   _module.args.sources =
     tack
     // {
-      pkgs = pkgs;
-      _security = pkgs._security;
-      _stable = pkgs._stable;
+      inherit pkgs;
+      inherit (pkgs) _security _stable;
       _unstable = pkgs;
       customPkgs = import ../packages {inherit pkgs;};
     };

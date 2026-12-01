@@ -24,4 +24,5 @@ secrets/               Submodule. DO NOT READ - see AGENTS.md.
 justfile               Task runner: `just` / `just switch` rebuilds and switches; see file for other targets.
 
 Related flake: lassies-doghouse owns the source-built ColliePWA package and the
-services.collie modules.
+services.collie modules. butzist/nix-webauthn owns the WebAuthn portal
+integration (credentialsd, patched xdg-desktop-portal, browser wiring).

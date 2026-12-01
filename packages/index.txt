@@ -1,3 +1,4 @@
-Local derivations aggregated by default.nix and exposed as sources.customPkgs.
+Local derivations. Exposed as sources.customPkgs; the WebAuthn portal
+packages now come from the butzist/credentialsd flake.
 
-mcpls.nix            NixOS-compatible build of the mcpls MCP/LSP bridge.
+mcpls.nix     NixOS-compatible build of the mcpls MCP/LSP bridge.

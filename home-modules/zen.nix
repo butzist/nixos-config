@@ -13,7 +13,12 @@
     protonPass = "78272b6fa58f4a1abaac99321d503a20@proton.me";
   };
 in {
-  imports = [tack.zen-browser.homeModules.twilight];
+  # Native messaging host and helper XPI for the Credential portal backend;
+  # butzist/nix-webauthn is the shared integration for it.
+  imports = [
+    tack.zen-browser.homeModules.twilight
+    tack.nix-webauthn.homeModules.zen
+  ];
 
   programs.zen-browser = {
     enable = true;

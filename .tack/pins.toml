@@ -79,3 +79,9 @@ url = "github:butzist/lassies-doghouse"
 
 [inputs.ez-configs]
 url = "github:ehllie/ez-configs"
+
+[inputs.credentialsd]
+url = "github:butzist/credentialsd/nix"
+
+[inputs.nix-webauthn]
+url = "github:butzist/nix-webauthn"

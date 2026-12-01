@@ -2,6 +2,7 @@
   imports = [
     ../shared-modules/sources.nix
     ../todos
+    tack.nix-webauthn.nixosModules.default
     tack.home-manager.nixosModules.home-manager
     tack.agenix.nixosModules.default
     tack.stylix.nixosModules.stylix
@@ -11,6 +12,11 @@
     ../shared-modules/ssh-keys.nix
     ../shared-modules/tailscale.nix
   ];
+
+  # WebAuthn credentials for the whole system: the portal backend, the
+  # patched xdg-desktop-portal and the portals.conf mapping live in
+  # butzist/nix-webauthn. Hosts do not need per-host configuration.
+  services.credentialsd.enable = true;
 
   home-manager = {
     useUserPackages = true;
