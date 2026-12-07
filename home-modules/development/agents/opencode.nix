@@ -307,15 +307,14 @@
         effect = "deny";
       }
     ];
-    model = "freetoken/qwen3.6-35b-a3b";
     compaction = {
       auto = true;
       keep.tokens = 10000;
       # V2 holds background summaries in memory until they are swapped in;
       # writing them only when compaction is due avoids a second live copy.
       background = false;
-      # A percentage scales with each model's window. The old 10k tokens was
-      # fine for the 40k local model but far too small for large windows.
+      # A percentage scales with each model's window; a fixed token count
+      # would be far too small for the large windows.
       buffer = "20%";
     };
     # V2 retires idle project locations after this long (default: 60 minutes).
@@ -326,25 +325,6 @@
     mcp.servers.mcpls = {
       type = "local";
       command = ["${sources.customPkgs.mcpls}/bin/mcpls"];
-    };
-    providers.freetoken = {
-      name = "FreeToken (local)";
-      package = "@opencode/ai/providers/openai-compatible";
-      settings.baseURL = "http://localhost:1919/v1";
-      models."qwen3.6-35b-a3b" = {
-        name = "Qwen3.6-35B-A3B (local)";
-        capabilities.tools = true;
-        # Stay well under the server's window (opencode undercounts).
-        limit = {
-          context = 40 * 1024;
-          output = 8 * 1024;
-        };
-        settings = {
-          temperature = 1.0;
-          top_p = 0.95;
-          top_k = 64;
-        };
-      };
     };
   };
 

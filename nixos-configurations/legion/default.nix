@@ -2,50 +2,11 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 {
-  lib,
   pkgs,
   tack,
   ezModules,
   ...
-}: let
-  # Every file is a separate fetchurl, pinned by the sha256 Hugging Face
-  # reports for it (the git-lfs etag for the LFS-tracked ones), symlinked into
-  # one directory by linkFarm. Symlinks rather than copies: the shards are
-  # 21.8 GiB between them and the store already has them.
-  #
-  # `model` is given this path rather than the `nvidia/Qwen3.6-35B-A3B-NVFP4`
-  # repo id, so the unit serves a fixed set of weights instead of whatever the
-  # remote branch points at, and a first start does not have to download 21.8
-  # GiB under the service sandbox. Nothing here needs to be writable, so the
-  # read-only store is fine.
-  freetokenRepo = "nvidia/Qwen3.6-35B-A3B-NVFP4";
-  freetokenModel = pkgs.linkFarm "qwen3.6-35b-a3b-nvfp4" (
-    lib.mapAttrs
-    (
-      name: hash:
-        pkgs.fetchurl {
-          inherit name hash;
-          url = "https://huggingface.co/${freetokenRepo}/resolve/main/${name}";
-        }
-    )
-    {
-      "config.json" = "sha256-WK76HJ7/eYn0MddI8t3sOURssf0qaazEbihcajewzsw=";
-      "configuration.json" = "sha256-wbCdtBkRlRMkfpuLkSxLmJcQbJsgxsrafhB9mTxUNes=";
-      "generation_config.json" = "sha256-5wwTbBt43cH7CQW6yOczpNxEjU+FKl3XUUP//HC+VQ4=";
-      "hf_quant_config.json" = "sha256-df58yNWDa1hzTgXuZ0I6TOkdYCqq1FyBc6G3WXzVdmM=";
-      "model.safetensors.index.json" = "sha256-1nQDpOl5PAuooTa68Us7dux7MsgiJnl4CEiV4H69ij4=";
-      "preprocessor_config.json" = "sha256-JyJUUKycZSmHLuGST8sJYv9WNINPgXBA9EQRgRb05RY=";
-      "tokenizer.json" = "sha256-X55NSQGpK5l+RjwfRgVQiLbMpcphplItG59kxLuBy0I=";
-      "tokenizer_config.json" = "sha256-UYbw3vzX8jI4LH8K680iUtBzu5IaskDkB7euh0XSsps=";
-      "video_preprocessor_config.json" = "sha256-d2ivJ8H6+pzJARwdwgBn4D+JFeA7Y1BFUOEdUGaYbRM=";
-      "vocab.json" = "sha256-zpm0yymD0RiAbOCot3ejWwk+IAClA+veJYUyhMnfoAM=";
-      "chat_template.jinja" = "sha256-6E8yoj/donaJ+GiqShpWIfQRM+UaSNfz78vqKDlXQlk=";
-      "model-00001-of-00003.safetensors" = "sha256-BxQcLbkuR7wId3EyzRoDI/rzAOqzp9fBEbwr8HX9oFA=";
-      "model-00002-of-00003.safetensors" = "sha256-beqcdZoPlBz54cwVASFrDhB5ZqZskEJQUOIS770FPwI=";
-      "model-00003-of-00003.safetensors" = "sha256-l1iHX8VeSVYRZfSkQ0K2VMEjw+JcaBGzSruDVT+xoWQ=";
-    }
-  );
-in {
+}: {
   imports =
     [
       # Include the results of the hardware scan.
@@ -150,29 +111,6 @@ in {
   # pressure; the kernel default of 60 trades cache away too eagerly.
   boot.kernel.sysctl."vm.swappiness" = 10;
 
-  services.freetoken = {
-    enable = false;
-    model = "${freetokenModel}";
-    settings = {
-      "served-model-name" = "qwen3.6-35b-a3b";
-      "text-model-only" = true;
-
-      # An 8 GiB card serving a 35B-A3B MoE leaves very little slack: the
-      # default 0.9 reserved under a GiB for CUDA graphs and activations. KV is
-      # cheap here (~20 KiB/token), so 64k costs ~1.25 GiB total.
-      "memory-ratio" = 0.80;
-      "kv-reserve-tokens" = 65536;
-
-      # One decode buffer, and only a batch-1 graph capture, instead of two.
-      # OpenCode never has more than one request in flight here.
-      "max-running-requests" = 1;
-
-      # Prints the real cache/weight breakdown, which is the only way to tell
-      # whether a given setting actually landed.
-      "enable-cache-report" = true;
-    };
-  };
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.work = {
     isNormalUser = true;
@@ -207,6 +145,11 @@ in {
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
+    # Baidu Unlimited-SVG (image to SVG). Use the quantized llama.cpp build:
+    # the full BF16 Python model wants ~16 GiB of VRAM and this machine has an
+    # 8 GiB card, where the GGUF build is the one that fits. The weights and
+    # code are fetched at build time, so it runs offline.
+    tack.unlimited-svg.packages.${stdenv.hostPlatform.system}.rust
   ];
 
   # This value determines the NixOS release from which the default

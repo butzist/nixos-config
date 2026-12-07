@@ -179,7 +179,7 @@ in {
       };
 
       config = lib.mkOption {
-        description = "opencode config recursively merged over the default FreeToken configuration.";
+        description = "opencode config recursively merged over the default configuration.";
         type = lib.types.attrs;
         default = {};
       };

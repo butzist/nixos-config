@@ -26,3 +26,4 @@ justfile               Task runner: `just` / `just switch` rebuilds and switches
 Related flake: lassies-doghouse owns the source-built ColliePWA package and the
 services.collie modules. butzist/nix-webauthn owns the WebAuthn portal
 integration (credentialsd, patched xdg-desktop-portal, browser wiring).
+butzist/unlimited-svg-nix packages the image-to-SVG model installed on legion.

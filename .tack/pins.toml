@@ -52,9 +52,6 @@ url = "github:nix-community/lanzaboote"
 [inputs.nvf]
 url = "github:notashelf/nvf"
 
-[inputs.freetoken]
-url = "github:butzist/nix-freetoken/fix/noexec-jit-cache"
-
 # Generic jail/env/Herdr plumbing for preconfigured agents (no agent
 # wrappers or defaults): https://github.com/butzist/agent-toolbox
 [inputs.agent-toolbox]
@@ -85,3 +82,6 @@ url = "github:butzist/credentialsd/nix"
 
 [inputs.nix-webauthn]
 url = "github:butzist/nix-webauthn"
+
+[inputs.unlimited-svg]
+url = "github:butzist/unlimited-svg-nix"
