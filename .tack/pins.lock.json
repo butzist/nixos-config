@@ -69,9 +69,9 @@
     "type": "gitlab",
     "owner": "rycee",
     "repo": "nur-expressions",
-    "rev": "03b44cde4cd8fdccd0615a23c99c81c5d2662256",
-    "narHash": "sha256-ulVMBAQJjP2NoA54Q1GDulzwll+NbAUl3lKQRnLWytk=",
-    "lastModified": 1796529807
+    "rev": "358306efa2fa10186c98a41d1bfe9ceeb8b1f4a5",
+    "narHash": "sha256-jBRawOV6IFUgUfutWDzXuW8JSiSZTHPwAndRYkhDM5g=",
+    "lastModified": 1796702573
   },
   "flake-parts": {
     "type": "github",
@@ -94,9 +94,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
-    "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
-    "lastModified": 1796619730,
+    "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
+    "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
+    "lastModified": 1796710576,
     "public": true
   },
   "lanzaboote": {
@@ -119,9 +119,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "461dff56ddbc1b0bce660a80638014beabf05722",
-    "narHash": "sha256-QD2pliGxqkxR3tnsKUY8uxaz2tU99DJZ9oBnXbijzFw=",
-    "lastModified": 1796632994,
+    "rev": "703363a2be47705b2da0fe9f5a223fce99217274",
+    "narHash": "sha256-YJTz/5PWR2F7LVelZou2VoHkiQAw0eBY5W077QAyg7o=",
+    "lastModified": 1796713126,
     "public": true
   },
   "nix-darwin": {
@@ -198,9 +198,9 @@
     "type": "github",
     "owner": "0xc000022070",
     "repo": "zen-browser-flake",
-    "rev": "10dbd3781f1b91e97444e0483947843763ca8e39",
-    "narHash": "sha256-QhWB7NEePvmSVMjOca6+cJ2uPwyeornal205URIovYI=",
-    "lastModified": 1796646410,
+    "rev": "07fce4ada14b362d95807a6acaaadd70401e5335",
+    "narHash": "sha256-5XVtyHKdi5x6iI9y3EofUB8Xehaen1ptBTUDZxH5kQo=",
+    "lastModified": 1796702469,
     "public": true
   }
 }
