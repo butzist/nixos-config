@@ -49,9 +49,6 @@
     variant = "euro";
   };
 
-  # Enable bluetooth manager.
-  services.blueman.enable = true;
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.work = {
     isNormalUser = true;

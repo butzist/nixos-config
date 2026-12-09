@@ -95,10 +95,6 @@
     variant = "euro";
   };
 
-  # Enable bluetooth manager.
-  services.blueman.enable = true;
-  # Power the adapter on at boot.
-  hardware.bluetooth.powerOnBoot = true;
   # Allow access to I2C bus for display configuration
   hardware.i2c.enable = true;
 

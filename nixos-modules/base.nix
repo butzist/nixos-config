@@ -12,8 +12,18 @@
   # Enable automatic switching to network mode for some USB WLAN adapters
   hardware.usb-modeswitch.enable = true;
 
-  # Enable bluetooth
+  # Enable bluetooth on every host.
   hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
+  # powerOnBoot only sets BlueZ AutoEnable; also clear a soft rfkill block, which
+  # can otherwise leave the adapter off even though bluetoothd is running. Tolerate
+  # kernels without /dev/rfkill so hosts with no adapter still start the service.
+  systemd.services.bluetooth.preStart = ''
+    ${pkgs.util-linux}/bin/rfkill unblock bluetooth || true
+  '';
+  # Bluetooth manager/applet for every host; the applet's XDG autostart entry is
+  # shadowed below and started from hyprland-session.target instead.
+  services.blueman.enable = true;
 
   # blueman ships an XDG autostart entry that would start its applet in every
   # session, including Umbriel where Noctalia owns Bluetooth. /etc/xdg comes
