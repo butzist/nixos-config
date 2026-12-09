@@ -20,7 +20,6 @@
       _unstable = final;
     })
     tack.agenix.overlays.default
-    tack.agent-toolbox.overlays.default
   ];
 in {
   nixpkgs.config.allowUnfree = true;

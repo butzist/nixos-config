@@ -44,7 +44,7 @@ not read the surrounding files to "check". Example of what to report:
 
 The `opencode` agent jail does not see the real tree: the `.envrc` builds the
 `fake-secrets` flake package and adds `--ro-bind`s for `secrets/` and a
-`safe.directory` git config to the jail through agent-toolbox's
+`safe.directory` git config to the jail through the jail wrapper's
 `JAIL_EXTRA_ARGS`. The stub has no usable keys, only what the modules need to
 evaluate, so evaluating inside the jail gives a configuration with a fake git
 identity and placeholder age files. Nix copies submodule content only for

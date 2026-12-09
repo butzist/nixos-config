@@ -1,7 +1,6 @@
 {
   "$declared": {
     "agenix": "github:ryantm/agenix",
-    "agent-toolbox": "github:butzist/agent-toolbox",
     "credentialsd": "github:butzist/credentialsd/nix",
     "determinate": "github:DeterminateSystems/determinate",
     "ez-configs": "github:ehllie/ez-configs",
@@ -9,6 +8,7 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "herdr-auth-proxy": "github:butzist/herdr-auth-proxy",
     "home-manager": "github:nix-community/home-manager",
+    "jail-nix": "git+https://git.sr.ht/~alexdavid/jail.nix",
     "lanzaboote": "github:nix-community/lanzaboote",
     "lassies-doghouse": "github:butzist/lassies-doghouse",
     "llm-agents": "github:numtide/llm-agents.nix",
@@ -30,14 +30,6 @@
     "narHash": "sha256-yPlK2RCDORlzdflKxIudPZ1fspEGTvHxrdUl54R1mOk=",
     "lastModified": 1795823210,
     "public": true
-  },
-  "agent-toolbox": {
-    "type": "github",
-    "owner": "butzist",
-    "repo": "agent-toolbox",
-    "rev": "212e9a2945d748783f887d0b8e4515b0a9526439",
-    "narHash": "sha256-2XbzAE23WOIPAN3aUO+eRUcK+rGDy6tCCEz6RM4IPzQ=",
-    "lastModified": 1794912991
   },
   "credentialsd": {
     "type": "github",
@@ -98,6 +90,14 @@
     "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
     "lastModified": 1796710576,
     "public": true
+  },
+  "jail-nix": {
+    "type": "git",
+    "url": "https://git.sr.ht/~alexdavid/jail.nix",
+    "ref": "HEAD",
+    "rev": "7cd53acef3ad51b9c775be759f5643f8d3bcf6eb",
+    "narHash": "sha256-UQRytK4SsshV1CeX6aKF+P855Sbcqg9aA731eYTakNg=",
+    "lastModified": 1788928033
   },
   "lanzaboote": {
     "type": "github",

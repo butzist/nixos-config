@@ -1,6 +1,7 @@
 Jailed/free opencode agent setup.
 
 default.nix      Agent packages, shared package list and shell setup.
+jail.nix         Local jail plumbing: rtk shell, permissions, mkAgent and extras.
 policy.nix       Jail permissions, secrets, hardware/Nix access and MCP/plugin wiring.
 fake-secrets.nix Stub secrets/ flake package bound over the submodule via .envrc.
 opencode.nix     OpenCode config, Stylix theme generation and wrapper.

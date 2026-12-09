@@ -10,16 +10,18 @@
     (lib.types.listOf lib.types.anything)
     (lib.types.functionTo (lib.types.listOf lib.types.anything));
 
-  # agent-toolbox takes the consumer's package set so its jail scaffolding is
-  # built from the same nixpkgs as the agent package.
-  atb = sources.agent-toolbox.lib pkgs;
+  # The jail scaffolding is built from the same nixpkgs as the agent package.
+  jailLib = import ./jail.nix {
+    inherit pkgs;
+    jailNix = sources.jail-nix;
+  };
 
   system = pkgs.stdenv.hostPlatform.system;
   aiTools = sources.llm-agents.packages.${system};
   herdrAuthProxy = sources.herdr-auth-proxy.packages.${system}.default;
 
   # opencode lets its shell tool be overridden, so route it through rtk.
-  rtkShell = atb.mkRtkShell {rtk = aiTools.rtk;};
+  rtkShell = jailLib.mkRtkShell {rtk = aiTools.rtk;};
 
   # The opencode module generates the Stylix theme and the config/wrapper
   # helpers itself, reading the palette from its own `config` argument. Pass
@@ -31,7 +33,7 @@
   colliePlugin = "${config.services.collie.package or sources.lassies-doghouse.packages.${system}.collie}/lib/collie/plugins/opencode/collie-opencode-bridge.js";
 
   agents = import ./policy.nix {
-    inherit pkgs rtkShell atb;
+    inherit pkgs rtkShell jailLib;
     opencodeThemeFile = opencodeLib.themeFile;
     herdrPackage = aiTools.herdr;
     inherit herdrAuthProxy;

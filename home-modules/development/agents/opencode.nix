@@ -6,9 +6,12 @@
   ...
 }: let
   system = pkgs.stdenv.hostPlatform.system;
-  atb = sources.agent-toolbox.lib pkgs;
+  jailLib = import ./jail.nix {
+    inherit pkgs;
+    jailNix = sources.jail-nix;
+  };
   aiTools = sources.llm-agents.packages.${system};
-  rtkShell = atb.mkRtkShell {rtk = aiTools.rtk;};
+  rtkShell = jailLib.mkRtkShell {rtk = aiTools.rtk;};
   herdrAuthProxy = sources.herdr-auth-proxy.packages.${system}.default;
   herdr = config.agents.herdr.enable;
 
@@ -292,15 +295,9 @@
     update = "disable";
     # Shared by every user: no undo snapshots written into agent projects.
     snapshots = false;
-    # Keep sessions local and the agent tree flat: no sharing, no child agents,
-    # no desktop-app browser control.
+    # Keep sessions local and the agent tree flat: no sharing, no desktop-app browser control.
     share = "disabled";
     permissions = [
-      {
-        action = "subagent";
-        resource = "*";
-        effect = "deny";
-      }
       {
         action = "browser";
         resource = "*";
@@ -320,7 +317,7 @@
     # V2 retires idle project locations after this long (default: 60 minutes).
     # Running sessions stay loaded; only idle service state is released.
     experimental.location_idle_timeout = "15 minutes";
-    # MCP-to-LSP bridge. The agent-toolbox prebuilt binary has a /lib64
+    # MCP-to-LSP bridge. The upstream prebuilt binary has a /lib64
     # interpreter, so use the patched local build that can actually run.
     mcp.servers.mcpls = {
       type = "local";

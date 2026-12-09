@@ -1,6 +1,6 @@
 {
   pkgs,
-  atb,
+  jailLib,
   herdrPackage,
   herdrAuthProxy,
   rtkShell,
@@ -38,14 +38,14 @@
     "/dev/nvidia-caps"
   ];
 
-  # Herdr's socket API has no authentication. agent-toolbox's herdrAuth extras
-  # mask the real sockets, bind only the proxy's JWT-gated auth socket into the
-  # jail, keep a pane token minted by `herdr-auth agent spawn`, and replace any
+  # Herdr's socket API has no authentication. The herdrAuth extra masks the
+  # real sockets, binds only the proxy's JWT-gated auth socket into the jail,
+  # keeps a pane token minted by `herdr-auth agent spawn`, and replaces any
   # other inherited bootstrap/operator token with a fresh orchestrator token
   # scoped to the current directory and workspace. The jail may grant only
   # report_status/read_own_pane/wait_own_output, and only to opencode agents.
   herdrAuthPermissions = c:
-    (atb.extras.herdrAuth {
+    (jailLib.extras.herdrAuth {
       inherit herdrAuthProxy;
       enable = herdr;
       agentKinds = ["opencode"];
@@ -105,10 +105,10 @@
     ];
 
   defaultSharedPermissions = c:
-    lib.optionals persistHome (atb.extras.persistHomePermissions c)
-    ++ lib.optionals flakeRoot (atb.extras.flakeRootPermissions c)
-    ++ atb.extras.gitPermissions c
-    ++ atb.extras.jailHome c
+    lib.optionals persistHome (jailLib.extras.persistHomePermissions c)
+    ++ lib.optionals flakeRoot (jailLib.extras.flakeRootPermissions c)
+    ++ jailLib.extras.gitPermissions c
+    ++ jailLib.extras.jailHome c
     ++ [
       (c.unsafe-add-raw-args "--ro-bind-try \"$HOME/.config/gh\" \"$JAIL_HOME/.config/gh\"")
       (c.unsafe-add-raw-args "--bind-try \"$HOME/.cargo\" \"$JAIL_HOME/.cargo\"")
@@ -142,14 +142,14 @@
     ++ lib.optionals nvidia (
       map (dev: c.unsafe-add-raw-args "--dev-bind-try ${c.escape dev} ${c.escape dev}") nvidiaDevices
     )
-    ++ lib.optionals direnv (atb.extras.devshellPermissions c)
+    ++ lib.optionals direnv (jailLib.extras.devshellPermissions c)
     ++ map (name: c.try-fwd-env name) fwdEnv
     ++ map (name: c.set-env name env.${name}) (builtins.attrNames env)
     ++ resolvePermissions sharedPermissions c;
 
   # Base for the agents that need browser/clipboard helpers in the jail.
   defaultInteractivePermissions = c:
-    atb.defaultPermissions c
+    jailLib.defaultPermissions c
     ++ [(c.add-pkg-deps [pkgs.xdg-utils])];
 
   # opencode-specific: auto-approve reads of everything visible inside the jail.
@@ -196,7 +196,7 @@
     };
 
   mkOpencodeAgent = config:
-    atb.mkAgent {
+    jailLib.mkAgent {
       name = "opencode";
       package = mkOpencodePackage config;
       envFromFile = opencode.envFromFile or {};
