@@ -119,9 +119,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "3c86edb22294daf3848ca9a86b0577276c52abb1",
-    "narHash": "sha256-0ThEGATk7lA6i6XuNk+7shuDdQKscnc73Q73aaS7zh0=",
-    "lastModified": 1796951918,
+    "rev": "9ba4ba44f10fb23cc639df3a41e4820622fe1550",
+    "narHash": "sha256-NG9zoVYp1ryPICOcm3xL5HVXULcJzz/lQ2V1vxrEQbs=",
+    "lastModified": 1796985275,
     "public": true
   },
   "nix-darwin": {
