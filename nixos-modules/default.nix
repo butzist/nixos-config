@@ -8,6 +8,7 @@
     tack.stylix.nixosModules.stylix
     ./boot.nix
     ./noctalia.nix
+    ./caches.nix
     ../shared-modules/ssh-keys.nix
     ../shared-modules/tailscale.nix
   ];

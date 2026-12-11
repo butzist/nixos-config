@@ -101,10 +101,12 @@ module whose basename is the name you can use in an `imports` list via
 - Put local derivations in `packages/` as plain `.nix` files and expose them
   from `default.nix`; they appear as `sources.customPkgs`. Use
   `tack patch add <pin> <url>` only for changes to an upstream source tree.
-- Binary caches are the literal `nixConfig` block in `flake.nix`; Nix reads
-  flake config only from the top-level flake and requires literal values, so do
-  not split them into another file. Keep deferred upgrades as pure Nix
-  conditions in `todos/checks.nix` so rebuild warnings stay pure.
+- Binary caches are system settings in `nixos-modules/caches.nix`, not flake
+  `nixConfig`: the daemon drops client-supplied substituters and public keys
+  from users outside `trusted-users`, which only warns and skips the cache.
+  Keeping them system-wide serves every user without granting trusted-user
+  (root-equivalent) rights. Keep deferred upgrades as pure Nix conditions in
+  `todos/checks.nix` so rebuild warnings stay pure.
 - TODO checks are temporary. When an upgrade lands, remove its entry and any
   now-unused condition from `todos/checks.nix` in the same change; do not leave
   resolved warnings behind. Use `just todos` / `just todo <name>` to confirm.

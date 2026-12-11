@@ -1,19 +1,6 @@
 {
   description = "NixOS configuration";
 
-  # Caches are declared here once: Nix reads nixConfig only from the top-level
-  # flake
-  nixConfig = {
-    extra-substituters = [
-      "https://cache.numtide.com"
-      "https://cache.nixos-cuda.org"
-    ];
-    extra-trusted-public-keys = [
-      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
-    ];
-  };
-
   # No native flake inputs: .tack resolves every source. The raw resolver
   # result is passed to modules as `tack`; shared-modules/sources.nix derives
   # the ergonomic `sources` namespace from it.
