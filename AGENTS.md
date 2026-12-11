@@ -113,7 +113,7 @@ module whose basename is the name you can use in an `imports` list via
   available; the repo has no test suite. Nix ignores untracked files, so
   `git add` new files (or `git add -N`) before checking.
 - `nix develop` provides `nixd`, `alejandra`, `statix`, `deadnix`, `agenix`,
-  `tack`, `nix-tree`, `nom`, `nix-diff`, `nix-update`, and `just`; `nix fmt`
+  `tack`, `nix-tree`, `rom`, `dix`, `nix-diff`, `nix-update`, and `just`; `nix fmt`
   uses `alejandra`.
 - Root `justfile`: `just switch` rebuilds and switches the current platform
   (NixOS on Linux, nix-darwin on macOS); bare `just` is the same. `just boot`

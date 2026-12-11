@@ -45,16 +45,17 @@
               alejandra
               curl
               deadnix
+              dix
               jq
               just
               mcp-nixos
               nix-diff
-              nix-output-monitor
               nix-tree
               nix-update
               nixd
-              statix
+              rom
               sbctl
+              statix
             ])
             ++ [
               tack.agenix.packages.${system}.default

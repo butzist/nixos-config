@@ -1,29 +1,34 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
 # Bare `just` switches the current platform: NixOS on Linux, nix-darwin on macOS.
 default: switch
 
 # Rebuild and switch NixOS (Linux).
 [linux]
-switch:
-    sudo nixos-rebuild switch --show-trace --flake '.?submodules=1'
+switch: build
+    sudo nixos-rebuild switch --store-path ./result
 
 # Rebuild and switch nix-darwin (macOS).
 [macos]
 switch:
-    sudo darwin-rebuild --flake '.?submodules=1' switch
+    sudo darwin-rebuild --flake '.?submodules=1' --log-format internal-json switch 2>&1 | rom
+    dix last
 
 # Build the current platform's system generation without switching.
 [linux]
 build:
-    nixos-rebuild build --show-trace --flake '.?submodules=1'
+    rom build ".?submodules=1#nixosConfigurations.$(hostname).config.system.build.toplevel" -- --show-trace
+    dix diff /nix/var/nix/profiles/system ./result
 
 [macos]
 build:
-    darwin-rebuild build --flake '.?submodules=1'
+    darwin-rebuild build --flake '.?submodules=1' --log-format internal-json 2>&1 | rom
+    dix diff /nix/var/nix/profiles/system ./result
 
 # Install/sign UKIs and regenerate the pcrlock policy without switching.
 [linux]
-boot:
-    sudo nixos-rebuild boot --show-trace --flake '.?submodules=1'
+boot: build
+    sudo nixos-rebuild boot --store-path ./result
 
 # Enroll keys or TPM2 disk unlock: `just enroll keys` or `just enroll disk`.
 enroll target:
@@ -77,7 +82,7 @@ update-apply:
     set -euo pipefail
     git pull --rebase
     just update
-    just
+    nix --extra-experimental-features 'nix-command flakes' develop '.?submodules=1' --command just
     git add .tack
     git commit -m "chore: update"
 
