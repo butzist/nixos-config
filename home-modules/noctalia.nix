@@ -33,13 +33,16 @@
             then "0"
             else toString workspace;
         in [
+          # A bare number is a workspace *name* to Umbriel, so the digits have
+          # to go through --index to pick the Nth workspace on the current
+          # output. Without it, "workspace-switch 2" fails as an unknown name.
           {
             name = "Mod+${key}";
-            value = "workspace-switch ${toString workspace}";
+            value = "workspace-switch --index ${toString workspace}";
           }
           {
             name = "Mod+Shift+${key}";
-            value = "window-move-to-workspace ${toString workspace}";
+            value = "window-move-to-workspace --index ${toString workspace}";
           }
         ]
       )
