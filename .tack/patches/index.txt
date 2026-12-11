@@ -1,1 +1,3 @@
 Vendored tack patches, one directory per pin; add with `tack patch add <pin> <url>`.
+
+ez-configs/  Migrates ez-configs off deprecated `stdenv.isDarwin`/`isLinux`; drop when upstream does.

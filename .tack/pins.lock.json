@@ -55,7 +55,20 @@
     "repo": "ez-configs",
     "rev": "eb320b3a6032a30e5fa67bebbaf381e6552f9441",
     "narHash": "sha256-+ACS/Ris0V0a3BB6vEI/vTGk5huztx7a5f7eHJK1FaQ=",
-    "lastModified": 1750178074
+    "lastModified": 1750178074,
+    "patched": {
+      "path": "/nix/store/04b2z4ddsvpqvx9yb2dinf543d1hyb90-source",
+      "narHash": "sha256-LM752Wz/AGTwtiV3D/BjeQYf5rvIpPdopGNJcw9RRBM=",
+      "lastModified": 1750178074,
+      "patches": [
+        {
+          "source": "patches/ez-configs/ez-configs-hostplatform.patch",
+          "file": "patches/ez-configs/ez-configs-hostplatform.patch",
+          "sha256": "5a3f96241c34514e99feb2bd40e045395ab593836a93df35af1d78bf9a7d13d7"
+        }
+      ],
+      "diff": "8bacafaad3c2aea83d3918990b4df72d1f5abd5099003250d42ccbe2a775faa9"
+    }
   },
   "firefox-addons": {
     "type": "gitlab",

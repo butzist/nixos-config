@@ -74,8 +74,11 @@ url = "git+https://git.sr.ht/~alexdavid/jail.nix"
 [inputs.lassies-doghouse]
 url = "github:butzist/lassies-doghouse"
 
+# Patch: use hostPlatform aliases, since nixpkgs deprecated stdenv.isDarwin
+# and stdenv.isLinux in 2026-05. Drop once ez-configs upstream migrates.
 [inputs.ez-configs]
 url = "github:ehllie/ez-configs"
+patches = ["patches/ez-configs/ez-configs-hostplatform.patch"]
 
 [inputs.credentialsd]
 url = "github:butzist/credentialsd/nix"
